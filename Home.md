@@ -51,7 +51,7 @@ const SassJSONImporter = require('@onenexus/sass-json-importer');
 
 ```js
 const sass = require('node-sass');
-const jsonImporter = require('node-sass-json-importer');
+const SassJSONImporter = require('@onenexus/sass-json-importer');
 
 // Example 1
 sass.render({
