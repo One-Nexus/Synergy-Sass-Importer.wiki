@@ -47,6 +47,27 @@ const SassJSONImporter = require('@onenexus/sass-json-importer');
 }
 ```
 
+### Node.js API
+
+```js
+const sass = require('node-sass');
+const jsonImporter = require('node-sass-json-importer');
+
+// Example 1
+sass.render({
+    file: scss_filename,
+    importer: jsonImporter()
+}, (error, result) => {
+    // do something with `result`
+});
+
+// Example 2
+const result = sass.renderSync({
+    data: scss_content
+    importer: [jsonImporter()]
+});
+```
+
 ### CLI
 
 ```
