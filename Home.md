@@ -40,7 +40,7 @@ const SassJSONImporter = require('@onenexus/sass-json-importer');
         {
             loader: 'sass-loader', 
             options: {
-                importer: [SassJSONImporter]
+                importer: SassJSONImporter
             }
         }
     ]
