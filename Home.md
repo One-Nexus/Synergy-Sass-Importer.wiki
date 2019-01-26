@@ -63,7 +63,7 @@ sass.render({
 
 // Example 2
 const result = sass.renderSync({
-    data: scss_content
+    data: scss_content,
     importer: jsonImporter()
 });
 ```
