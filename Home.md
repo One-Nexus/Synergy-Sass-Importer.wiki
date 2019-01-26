@@ -56,7 +56,7 @@ const SassJSONImporter = require('@onenexus/sass-json-importer');
 // Example 1
 sass.render({
     file: scss_filename,
-    importer: jsonImporter()
+    importer: SassJSONImporter()
 }, (error, result) => {
     // do something with `result`
 });
@@ -64,7 +64,7 @@ sass.render({
 // Example 2
 const result = sass.renderSync({
     data: scss_content,
-    importer: jsonImporter()
+    importer: SassJSONImporter()
 });
 ```
 
