@@ -153,7 +153,7 @@ JSON files are useful for static configuration, but if you require themeing or a
 
 ###### Using Synergy/Cell
 
-If using [Synergy](https://github.com/One-Nexus/Synergy) or [Cell](https://github.com/One-Nexus/Cell), you can use the `this()` function to retreive configurayion from a `$config` variable:
+If using [Synergy](https://github.com/One-Nexus/Synergy) or [Cell](https://github.com/One-Nexus/Cell), you can use the `this()` function to retreive configurayion from a `$config` variable (this means your files must be named `config.json`):
 
 ```scss
 @import 'config.json';
@@ -168,7 +168,7 @@ If using [Synergy](https://github.com/One-Nexus/Synergy) or [Cell](https://githu
 
 There are several uses for themes:
 
-* share properties between imported JavaScript files that [export a function](#TODO)
+* share properties between imported JavaScript files that [export a function](#TODO) (share properties between modules, in Synergy terms)
 * merge/overwrite properties returned from other imports (overwrite module configuration, in Synergy terms)
 * expose a `$theme` variable to Sass with your theme's evaluated properties assigned
 

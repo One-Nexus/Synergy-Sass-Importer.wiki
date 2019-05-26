@@ -28,11 +28,6 @@ Under-the-hood, `Synergy-Sass-Importer` looks for a `Synergy` object attached to
             <td><code>(Object|Function)</td>
             <td>Your project's theme (<a href="#TODO">learn more</a>)</td>
         </tr>
-        <tr>
-            <td><a href="#CAST_TO_SASS"><code>[CAST_TO_SASS</code></a></td>
-            <td><code>Object</td>
-            <td>[Optional] An object whose keys will be exposed as global variables in your Sass (with the keys' values as the variables' values)</td>
-        </tr>
     </tbody>
 </table>
 
@@ -50,10 +45,7 @@ import THEME from 'PATH/TO/THEME';
 global.Synergy = {
     APP,
     FOUNDATION,
-    THEME,
-    CAST_TO_SASS: {
-        ...APP.ENVIRONMENT_VARIABLES
-    }
+    THEME
 }
 
 // Webpack function
@@ -69,14 +61,11 @@ If you are passing `APP` and `FOUNDATION` objects, and your `THEME` file [export
 import deepExtend from 'deep-extend';
 
 global.Synergy = {
-    THEME: deepExtend({ ...FOUNDATION }, theme({ ...FOUNDATION }), APP.theme),
-    CAST_TO_SASS: {
-        ...APP.ENVIRONMENT_VARIABLES
-    }
+    THEME: deepExtend({ ...FOUNDATION }, theme({ ...FOUNDATION }), APP.theme)
 }
 ```
 
-...which will achieve the same result with no other side-effects. Whilst you may not wish to do this, this is documented to highlight how the `APP` and `FOUNDATION` objects will be used.
+...which would achieve the same result. Whilst you may not wish to do this, this is documented to highlight how the `APP` and `FOUNDATION` objects will be used.
 
 ### APP
 
@@ -93,6 +82,54 @@ const THEME = deepExtend(FOUNDATION, Synergy.THEME(FOUNDATION), APP.theme);
 
 ...
 ```
+
+#### APP.config / APP.Synergy
+
+> An object whose keys will be exposed as global variables in your Sass (with the keys' values as the variables' values)
+
+```js
+const APP = {
+    theme: theme,
+    config: {
+        FOO: 'bar',
+        ENV: process.env
+    }
+}
+```
+
+...alternatively, instead of assigning properties to a `config` object, you can instead pass them to a `Synergy` object (this opens up the door for things like using your project's `package.json` file, if you dislike hainvg multiple configuration files, in which case `config` would be too generic of a name):
+
+```js
+const APP = {
+    theme: theme,
+    Synergy: {
+        FOO: 'bar',
+        ENV: process.env
+    }
+}
+```
+
+And set the property on `global.Synergy`:
+
+```js
+global.Synergy = {
+    APP: APP,
+    ...
+}
+```
+
+...now in your Sass you can access the properties via `$FOO` and `$ENV`:
+
+```scss
+@import 'config.js';
+
+@debug $FOO; // 'bar'
+@debug $ENV; // value of Node's `process.env`
+```
+
+##### Set Global Variables Without Importing Files
+
+Whilst the above `global.Synergy.APP.config` object will only be read when `Synergy-Sass-Importer` is triggered (which only happens when a JSON/JavaScript file is imported), you can still set global Sass variables without having to use Synergy, [using just webpack](#TODO).
 
 ### FOUNDATION
 
@@ -160,30 +197,6 @@ const THEME = deepExtend(FOUNDATION, Synergy.THEME(FOUNDATION), APP.theme);
 
 As the `THEME` function mutates the `FOUNDATION` object ([`Synergy.THEME`](#TODO)), which is supplied to `THEME`, you can access properties of the theme (and properties from `FOUNDATION`) from within the theme itself ([learn more](#themesmyThemejs)).
 
-### CAST_TO_SASS
-
-> An object whose keys will be exposed as global variables in your Sass (with the keys' values as the variables' values)
-
-```js
-global.Synergy = {
-    CAST_TO_SASS: {
-        FOO: 'bar',
-        ENV: process.env
-    }
-}
-```
-
-```scss
-@import 'config.js';
-
-@debug $FOO; // 'bar'
-@debug $ENV; // value of Node's `process.env`
-```
-
-##### Cast to Sass Without Import
-
-Whilst the above `global.Synergy.CAST_TO_SASS` object will only be read when `Synergy-Sass-Importer` is triggered (which only happens when a JSON/JavaScript file is imported), you can still set global Sass variables without having to use Synergy, [using just webpack](#environment-variables).
-
 ### Hot-Reloading
 
 Using Webpack and Webpack Dev Server, if you utilise hot-reloading you will want your app's styles to recompile whenever you save your theme or module's configuration. This means that you must update the `global.Synergy` object before your app re-compiles. [Webpack Hooks](https://webpack.js.org/api/compiler-hooks/#compile) are a good solution for this (particularly the `compile` hook). 
@@ -195,30 +208,23 @@ A full example of a `server.js` file to handle all of this might look like:
 ```js
 require('@babel/register')();
 
-const WebpackDevServer = require('webpack-dev-server');
-const config = require('./webpack.config.babel').default();
 const webpack = require('webpack');
+const webpackDevServer = require('webpack-dev-server');
+const webpackConfig = require('./webpack.config.babel').default();
 
 const APP = require('./src/app.json');
 const FOUNDATION = require('./src/foundation');
 
-const compiler = webpack(config);
+const compiler = webpack(webpackConfig);
 
 compiler.plugin('compile', () => {
     const THEME = requireUncached(`./src/themes/${APP.THEME_NAME}`).default;
 
-    global.Synergy = {
-        APP,
-        FOUNDATION,
-        THEME,
-        CAST_TO_SASS: {
-            ...APP.ENVIRONMENT_VARIABLES
-        }
-    }
+    global.Synergy = { APP, FOUNDATION, THEME }
 });
 
-new WebpackDevServer(compiler, {
-    publicPath: config.output.publicPath,
+new webpackDevServer(compiler, {
+    publicPath: webpackConfig.output.publicPath,
     hot: true,
     contentBase: './dist',
     historyApiFallback: true
