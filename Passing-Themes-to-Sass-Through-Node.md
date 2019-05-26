@@ -1,6 +1,6 @@
-### Ensuring Theme Values Are Exposed To Sass
+If using themes, you can expose them to Sass using `Synergy-Sass-Importer` as a middleware. Some setup to your local environment is required to ensure Node exposes your theme's to Sass (as well as to ensure hot-reloading works properly).
 
-If using themes, some setup to your local environment is required to ensure Node exposes your theme's to Sass (as well as to ensure hot-reloading works properly).
+> You can alternatively import your themes directly into your Sass files ([learn more](#TODO))
 
 Under-the-hood, `Synergy-Sass-Importer` looks for a `Synergy` object attached to [Node.js's `global` object](https://nodejs.org/api/globals.html#globals_global). The following properties can be added to this `Synergy` object:
 
@@ -36,7 +36,7 @@ Under-the-hood, `Synergy-Sass-Importer` looks for a `Synergy` object attached to
     </tbody>
 </table>
 
-Passing these values to Node before `Synergy-Sass-Importer` is called will depend on your workflow. If, for example, you are using Webpack, you can do something like:
+In order to pass these values to Node before `Synergy-Sass-Importer` is called will depend on your workflow. If, for example, you are using Webpack, you can do something like:
 
 ###### webpack.config.babel.js
 
@@ -56,6 +56,7 @@ global.Synergy = {
     }
 }
 
+// Webpack function
 export default function(env) {
     ...
 }
@@ -77,7 +78,7 @@ global.Synergy = {
 
 ...which will achieve the same result with no other side-effects. Whilst you may not wish to do this, this is documented to highlight how the `APP` and `FOUNDATION` objects will be used.
 
-#### APP
+### APP
 
 > An object to represent the top-level configuration for your project
 
@@ -93,7 +94,7 @@ const THEME = deepExtend(FOUNDATION, Synergy.THEME(FOUNDATION), APP.theme);
 ...
 ```
 
-#### FOUNDATION
+### FOUNDATION
 
 > An object to act as a foundation theme for your theme to be based on
 
@@ -108,7 +109,7 @@ const THEME = deepExtend(FOUNDATION, Synergy.THEME(FOUNDATION));
 ...
 ```
 
-#### THEME
+### THEME
 
 > Your project's theme ([learn more](#TODO))
 
@@ -143,7 +144,7 @@ export default function(env) {
 }
 ```
 
-[`APP`](#APP) and [`FOUNDATION`](#FOUNDATION) can also optionally be suplied as normal.
+[`APP`](#APP) and [`FOUNDATION`](#FOUNDATION) can also optionally be suplied to `global.Synergy` as normal.
 
 ##### Theme as a Function
 
@@ -157,9 +158,9 @@ const THEME = deepExtend(FOUNDATION, Synergy.THEME(FOUNDATION), APP.theme);
 ...
 ```
 
-As the `THEME` function mutates the `FOUNDATION` object, which is supplied to `THEME`, you can access properties of the theme (and properties from `FOUNDATION`) from within the theme itself ([learn more](#themesmyThemejs)).
+As the `THEME` function mutates the `FOUNDATION` object ([`Synergy.THEME`](#TODO)), which is supplied to `THEME`, you can access properties of the theme (and properties from `FOUNDATION`) from within the theme itself ([learn more](#themesmyThemejs)).
 
-#### CAST_TO_SASS
+### CAST_TO_SASS
 
 > An object whose keys will be exposed as global variables in your Sass (with the keys' values as the variables' values)
 
@@ -183,11 +184,11 @@ global.Synergy = {
 
 Whilst the above `global.Synergy.CAST_TO_SASS` object will only be read when `Synergy-Sass-Importer` is triggered (which only happens when a JSON/JavaScript file is imported), you can still set global Sass variables without having to use Synergy, [using just webpack](#environment-variables).
 
-#### Hot-Reloading
+### Hot-Reloading
 
 Using Webpack and Webpack Dev Server, if you utilise hot-reloading you will want your app's styles to recompile whenever you save your theme or module's configuration. This means that you must update the `global.Synergy` object before your app re-compiles. [Webpack Hooks](https://webpack.js.org/api/compiler-hooks/#compile) are a good solution for this (particularly the `compile` hook). 
 
-In addition to this, your theme and config files must be deleted from [`require.cache`](https://nodejs.org/api/modules.html#modules_require_cache). `Synergy-Sass-Importer` handles the deletion of your config file, but you must handle the deletion of the theme file yourself (which is trivially easy to do).
+In addition to this, your theme and config files must be deleted from [Node's `require.cache`](https://nodejs.org/api/modules.html#modules_require_cache). `Synergy-Sass-Importer` handles the deletion of your config file, but you must handle the deletion of the theme file yourself (which is trivially easy to do).
 
 A full example of a `server.js` file to handle all of this might look like:
 
@@ -235,4 +236,4 @@ function requireUncached(module){
 }
 ```
 
-> _if all this seems like too much, consider using [JavaScript and Polymorph](#TODO) to handle your module's styles instead of_
+> _if all this seems like too much, consider using [JavaScript and Polymorph](#TODO) to handle your modules' styles instead of Sass_
