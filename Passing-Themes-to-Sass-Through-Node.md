@@ -1,6 +1,6 @@
 If using themes, you can expose them to Sass using `Synergy-Sass-Importer` as a middleware. Some setup to your local environment is required to ensure Node exposes your theme's to Sass (as well as to ensure hot-reloading works properly).
 
-> You can alternatively import your themes directly into your Sass files ([learn more](#TODO))
+> You can alternatively import your themes directly into your Sass files ([learn more](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#importing-theme-into-sass)
 
 Under-the-hood, `Synergy-Sass-Importer` looks for a `Synergy` object attached to [Node.js's `global` object](https://nodejs.org/api/globals.html#globals_global). The following properties can be added to this `Synergy` object:
 
@@ -26,7 +26,7 @@ Under-the-hood, `Synergy-Sass-Importer` looks for a `Synergy` object attached to
         <tr>
             <td><a href="#THEME"><code>THEME</code></a></td>
             <td><code>(Object|Function)</td>
-            <td>Your project's theme (<a href="#TODO">learn more</a>)</td>
+            <td>Your project's theme (<a href="https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#themes">learn more</a>)</td>
         </tr>
     </tbody>
 </table>
@@ -54,10 +54,11 @@ export default function(env) {
 }
 ```
 
-If you are passing `APP` and `FOUNDATION` objects, and your `THEME` file [exports a function](#TODO), you can alternatively just pass the `THEME` property and use the [deep-extend](#TODO) function like so:
+If you are passing `APP` and `FOUNDATION` objects, and your `THEME` file [exports a function](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#theme-as-a-function), you can alternatively just pass the `THEME` property and use the [deep-extend](https://www.npmjs.com/package/deep-extend) function like so:
 
 ```js
 ...
+// `deep-extend` is already installed as a dependency of Synergy-Sass-Importer
 import deepExtend from 'deep-extend';
 
 global.Synergy = {
@@ -129,13 +130,13 @@ global.Synergy = {
 
 ##### Set Global Variables Without Importing Files
 
-Whilst the above `global.Synergy.APP.config` object will only be read when `Synergy-Sass-Importer` is triggered (which only happens when a JSON/JavaScript file is imported), you can still set global Sass variables without having to use Synergy, [using just webpack](#TODO).
+Whilst the above `global.Synergy.APP.config` object will only be read when `Synergy-Sass-Importer` is triggered (which only happens when a JSON/JavaScript file is imported), you can still set global Sass variables without having to use Synergy, [using just webpack](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy#using-webpack).
 
 ### FOUNDATION
 
 > An object to act as a foundation theme for your theme to be based on
 
-It's possible that your various themes may share many properties which are not prone to changing on a theme-to-theme basis. If this is the case, consider creating a foundation theme on which to base subsequent themes. Unlike regular themes, a foundation theme can only be an object (and not a function that returns an object). These values can be exposed to your themes when your theme [exists as a `function`](#TODO) (they will be supplied via the `theme` argument, which the theme function itself mutates, allowing you to access new theme values from [within the theme itself](#TODO)).
+It's possible that your various themes may share many properties which are not prone to changing on a theme-to-theme basis. If this is the case, consider creating a foundation theme on which to base subsequent themes. Unlike regular themes, a foundation theme can only be an object (and not a function that returns an object). These values can be exposed to your themes when your theme [exists as a `function`](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#theme-as-a-function) (they will be supplied via the `theme` argument, which the theme function itself mutates, allowing you to access new theme values from [within the theme itself](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#theme-as-a-function)).
 
 Under the hood, the `FOUNDATION` object is used like so (the code has been modified for brevity to assume that `Synergy.THEME` will be a function):
 
@@ -148,7 +149,7 @@ const THEME = deepExtend(FOUNDATION, Synergy.THEME(FOUNDATION));
 
 ### THEME
 
-> Your project's theme ([learn more](#TODO))
+> Your project's theme ([learn more](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#themes))
 
 ##### Theme as an Object
 
@@ -195,7 +196,7 @@ const THEME = deepExtend(FOUNDATION, Synergy.THEME(FOUNDATION), APP.theme);
 ...
 ```
 
-As the `THEME` function mutates the `FOUNDATION` object ([`Synergy.THEME`](#TODO)), which is supplied to `THEME`, you can access properties of the theme (and properties from `FOUNDATION`) from within the theme itself ([learn more](#themesmyThemejs)).
+As the `THEME` function mutates the `FOUNDATION` object ([`Synergy.FOUNDATION`](#foundation)), which is supplied to `THEME`, you can access properties of the theme (and properties from `FOUNDATION`) from within the theme itself ([learn more](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#theme-as-a-function)).
 
 ### Hot-Reloading
 
@@ -242,4 +243,4 @@ function requireUncached(module){
 }
 ```
 
-> _if all this seems like too much, consider using [JavaScript and Polymorph](#TODO) to handle your modules' styles instead of Sass_
+> _if all this seems like too much, consider using [JavaScript and Polymorph](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules#styling-a-module-with-javascript) to handle your modules' styles instead of Sass_
