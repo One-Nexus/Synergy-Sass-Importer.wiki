@@ -4,10 +4,12 @@
 
 Synergy-Sass-Importer allows you to import JavaScript/JSON/json5 files into your Sass file. It was built for the [Cell library](https://github.com/One-Nexus/Synergy) (which in turn was built for the [Synergy framework](https://github.com/One-Nexus/Synergy)) but can be used with any projects that use Node.js and Sass.
 
-* [Setup](#setup)
+* [Setup](#setinstallation--setupup)
 * [Usage](#usage)
 
-# Setup
+# Installation & Setup
+
+> npm install --save-dev @onenexus/synergy-sass-importer
 
 ### [node-sass](https://github.com/sass/node-sass)
 
@@ -112,7 +114,7 @@ export default (theme) => ({
 
 #### Theme
 
-Using JavaScript for configuration allows you to expose a theme to your configuration (as seen in the above example - [learn more](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#javascript)), allowing you to share properties between components. Your theme should exist as a separate JavaScript file which should export either an object or a function which returns an object. This object will be passed as the argument to your component's configuration function.
+Using JavaScript for configuration allows you to expose a theme to your configuration (as seen in the above example - [learn more](#themes)), allowing you to share properties between components. Your theme should exist as a separate JavaScript file which should export either an object or a function which returns an object. This object will be passed as the argument to your component's configuration function.
 
 > See the [Themes](#themes) section for more information on themes
 
@@ -176,7 +178,7 @@ Themes can be imported into Sass or passed via the global Node object.
 
 ### Theme as a Function
 
-Creating a theme as a function let's you access themes values from within the theme itself, as well as from an optional [foundation theme/global object](#globalfoundation-theme) which would be merged into `theme`.
+Creating a theme as a function let's you access the theme's values from within the theme itself, as well as from an optional [foundation theme/global object](#globalfoundation-theme) which would be merged into `theme`.
 
 * accepts an optional parameter (`theme`) which will be the object you are creating merged with any [foundation theme/global object](#globalfoundation-theme)
 * properties which access `theme` must be passed as functions that return the desired value
@@ -237,7 +239,7 @@ export default (theme) => ({
 });
 ```
 
-###### src/modules/Accordion/styles.js
+###### src/modules/Accordion/styles.scss
 
 ```scss
 @import '../../../themes/myTheme.js';
@@ -320,7 +322,7 @@ export default (theme) => ({
 });
 ```
 
-###### src/modules/Accordion/styles.js
+###### src/modules/Accordion/styles.scss
 
 ```scss
 @import '../../../foundation/index.js';
