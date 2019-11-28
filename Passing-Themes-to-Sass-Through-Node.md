@@ -56,7 +56,7 @@ const compiler = webpack(webpackConfig);
 
 compiler.plugin('compile', () => {
   global.Synergy = { 
-    THEME: requireUncached(`./src/themes/myTheme}`).default
+    THEME: requireUncached('./src/themes/myTheme').default
   }
 });
 
