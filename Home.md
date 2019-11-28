@@ -91,15 +91,13 @@ const SassJSONImporter = require('@onenexus/sass-json-importer');
 
 ## Usage
 
-* [Themes](#themes)
-
 Once your Sass compiler has been setup to use `Synergy-Sass-Importer`, you can begin to import JavaScript/JSON files in your `.scss` files. Any of the following are valid imports into `.scss` files:
 
 * Any valid `.json`/`.json5` file
 * Any `.js` file that exports an object
 * Any `.js` file that exports a function which returns an object
 
-The resultant object of the import (if a function is imported [it will be evaluated](#TODO)) will be converted to a Sass map and exposed to your Sass under a variable named after the name of the file that was imported.
+The resultant object of the import (if a function is imported [it will be evaluated](#componentsmycomponentconfigjs-1)) will be converted to a Sass map and exposed to your Sass under a variable named after the name of the file that was imported.
 
 ##### Example
 

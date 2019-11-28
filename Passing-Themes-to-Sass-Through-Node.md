@@ -1,6 +1,6 @@
 If your project uses themes, you can expose them to Sass using `Synergy-Sass-Importer`. Some setup to your local environment is required to ensure Node exposes your themes to Sass (as well as to ensure hot-reloading works properly).
 
-> You can alternatively import your themes directly into your Sass files ([learn more](#TODO)
+> You can alternatively import your themes directly into your Sass files ([learn more](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#componentsmycomponentstylesscss-1))
 
 ### Webpack Config
 
