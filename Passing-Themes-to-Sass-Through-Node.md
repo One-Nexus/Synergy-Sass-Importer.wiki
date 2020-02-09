@@ -10,7 +10,7 @@ Under-the-hood, `Synergy-Sass-Importer` looks for a `Synergy` object attached to
 
 ```js
 import webpack from 'webpack';
-import SassJSONImporter from '@onenexus/sass-json-importer';
+import SassJSONImporter from '@onenexus/synergy-sass-importer';
 import THEME from 'PATH/TO/THEME';
 
 global.Synergy = { THEME }
